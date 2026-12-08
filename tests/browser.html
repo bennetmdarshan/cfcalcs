@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>The CFO · browser checks</title>
+<style>body{font:16px system-ui;margin:1rem;background:#f7f2e5}iframe{display:block;height:640px;border:1px solid #aaa;width:min(100%,1200px)}pre{white-space:pre-wrap}</style>
+<h1>Browser checks</h1><p>Use a local HTTP server. Tests operate on a disposable in-memory career.</p>
+<label>Test width <select id="width"><option>390</option><option>320</option><option>768</option><option>1024</option><option>1440</option></select></label>
+<button id="run">Run checks</button><pre id="status"></pre><iframe title="Isolated game test"></iframe>
+<script>
+document.getElementById('run').onclick=async()=>{const status=document.querySelector('#status'),button=document.querySelector('#run'),frame=document.querySelector('iframe');button.disabled=true;try{
+ frame.style.width=document.querySelector('#width').value+'px';frame.style.maxWidth='none';
+ status.textContent='Running finance screens and career…';
+ await new Promise(resolve=>{frame.onload=resolve;frame.src='../index.html?test-career='+Date.now();});
+ const testScript=frame.contentDocument.createElement('script');testScript.src='tests/browser-tests.js';
+ await new Promise((resolve,reject)=>{testScript.onload=resolve;testScript.onerror=reject;frame.contentDocument.head.append(testScript);});
+ const report=await frame.contentWindow.runBrowserChecks();status.textContent=JSON.stringify(report,null,2);
+ }catch(e){status.textContent=String(e);}finally{button.disabled=false;}};
+</script>
